@@ -32,7 +32,6 @@
     "license": "Apache-2.0",
     "homepage": "https://github.com/mat3ra/prove",
     "dependencies": {
-        "@mui/styles": "^5.18.0",
         "highcharts": "^6.2.0",
         "highcharts-more": "^0.1.7",
         "highcharts-react-official": "^3.2.3",
@@ -49,9 +48,8 @@
         "@mat3ra/utils": "*",
         "@mat3ra/wode": "*",
         "@mui/material": "*",
-        "@types/react": "*",
-        "react": "*",
-        "react-dom": "*"
+        "react": "^18.0.0 || ^19.0.0",
+        "react-dom": "^18.0.0 || ^19.0.0"
     },
     "devDependencies": {
         "@babel/cli": "7.29.7",
@@ -69,7 +67,7 @@
         "@mat3ra/eslint-config": "^2026.7.12-0",
         "@mat3ra/ade": "2026.8.18-0",
         "@mat3ra/code": "^2026.11.25-0",
-        "@mat3ra/cove": "2026.11.17-1",
+        "@mat3ra/cove": "https://github.com/mat3ra/cove/releases/download/wip-db627be/cove.tgz",
         "@mat3ra/esse": "^2026.11.25-0",
         "@mat3ra/ide": "^2026.11.25-0",
         "@mat3ra/made": "^2026.11.25-0",
@@ -81,8 +79,8 @@
         "@mat3ra/wode": "2026.11.17-0",
         "@mui/icons-material": "^5.18.0",
         "@mui/material": "^5.18.0",
-        "@types/react": "^17.0.93",
-        "@types/react-dom": "^17.0.26",
+        "@types/react": "^19.2.0",
+        "@types/react-dom": "^19.2.0",
         "@typescript-eslint/eslint-plugin": "^5.62.0",
         "@typescript-eslint/parser": "^5.62.0",
         "@vitejs/plugin-react": "^4.7.0",
@@ -105,8 +103,8 @@
         "mocha": "10.8.2",
         "nyc": "^15.1.0",
         "prettier": "^2.8.8",
-        "react": "^17.0.2",
-        "react-dom": "^17.0.2",
+        "react": "^19.2.0",
+        "react-dom": "^19.2.0",
         "typescript": "^4.9.5",
         "vite": "^6.4.6",
         "vite-plugin-node-polyfills": "^0.28.0"
