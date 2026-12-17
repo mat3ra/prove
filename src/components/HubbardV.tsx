@@ -28,8 +28,18 @@ export function HubbardV({ property }: HubbardVProps): ReactElement | null {
     ];
 
     return values.length > 0 ? (
-        <Box p={4} sx={{ overflow: "scroll" }}>
-            <Typography variant="subtitle2" color="text.primary">
+        <Box
+            sx={{
+                p: 4,
+                overflow: "scroll",
+            }}
+        >
+            <Typography
+                variant="subtitle2"
+                sx={{
+                    color: "text.primary",
+                }}
+            >
                 Hubbard V parameters (all neighbors in 3x3x3 supercell)
             </Typography>
             <Table>
