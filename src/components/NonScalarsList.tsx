@@ -25,7 +25,7 @@ interface NonScalarsListProps {
 
 type ComponentConfig = {
     component: React.ElementType;
-    size?: GridProps;
+    size?: GridProps["size"];
     useRawData?: boolean;
 };
 
@@ -112,7 +112,7 @@ export function NonScalarsList({ results = [], extraConfig }: NonScalarsListProp
                     // If we run into a bug in the future where we try to update the results dynamically, but they don't
                     // actually update, see https://stackoverflow.com/q/41703160/
 
-                    <Grid item data-tid={propertyId} key={propertyId + index.toString()} {...size}>
+                    <Grid data-tid={propertyId} key={propertyId + index.toString()} size={size}>
                         <ResultComponent
                             property={property}
                             data={updatedData}

@@ -16,8 +16,18 @@ export function HubbardU({ property }: HubbardUProps): ReactElement {
     const headers = ["Site no.", "Atomic species (new label)", "Orbital/manifold", "U (eV)"];
 
     return (
-        <Box p={4} sx={{ overflow: "scroll" }}>
-            <Typography variant="subtitle2" color="text.primary">
+        <Box
+            sx={{
+                p: 4,
+                overflow: "scroll",
+            }}
+        >
+            <Typography
+                variant="subtitle2"
+                sx={{
+                    color: "text.primary",
+                }}
+            >
                 Hubbard U parameters
             </Typography>
             <Table>
