@@ -12,7 +12,7 @@ import s from "underscore.string";
 
 function toFixed(number: number | string, precision = 3) {
     if (_.isNumber(number)) {
-        return number.toFixed(precision);
+        return Number.isInteger(number) ? String(number) : number.toFixed(precision);
     }
     return number;
 }
