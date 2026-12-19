@@ -5,6 +5,7 @@ type ViewConfig = {
     title?: string;
     color?: string;
     decimals?: number;
+    scientificNotation?: boolean;
 };
 
 export type PropertyWithConfig =
@@ -25,7 +26,9 @@ export type PropertyWithConfig =
     | PropertyName.is_relaxed
     | PropertyName.valence_band_offset
     | PropertyName.schottky_barrier_height_p
-    | PropertyName.schottky_barrier_height_n;
+    | PropertyName.schottky_barrier_height_n
+    | PropertyName.specific_contact_resistivity_p
+    | PropertyName.specific_contact_resistivity_n;
 
 const PROPERTY_VIEWS: Record<PropertyWithConfig, ViewConfig> = {
     [PropertyName.pressure]: {
@@ -129,6 +132,20 @@ const PROPERTY_VIEWS: Record<PropertyWithConfig, ViewConfig> = {
         title: "Schottky Barrier Height (n-type)",
         color: "white",
         decimals: 3,
+    },
+    [PropertyName.specific_contact_resistivity_p]: {
+        icon: "entities.property.default",
+        title: "Specific Contact Resistivity (p-type)",
+        color: "white",
+        decimals: 3,
+        scientificNotation: true,
+    },
+    [PropertyName.specific_contact_resistivity_n]: {
+        icon: "entities.property.default",
+        title: "Specific Contact Resistivity (n-type)",
+        color: "white",
+        decimals: 3,
+        scientificNotation: true,
     },
     [PropertyName.is_relaxed]: {},
 };

@@ -55,6 +55,7 @@ const PROPERTY_VIEWS: Record<string, ComponentConfig> = {
     [PropertyName.final_structure]: { component: Structure, size: LARGE },
     [PropertyName.total_energy_contributions]: { component: OneLevelObject, size: LARGE },
     [FORMATION_ENERGY_CONTRIBUTIONS]: { component: ArrayOfObjects, size: LARGE, useRawData: true },
+    [PropertyName.effective_mass]: { component: ArrayOfObjects, size: LARGE, useRawData: true },
     [PropertyName.jupyter_notebook_endpoint]: { component: OneLevelObject, size: LARGE },
     [PropertyName.band_gaps]: { component: BandGaps, size: LARGE },
     [PropertyName.file_content]: { component: FileContent, size: SMALL },
