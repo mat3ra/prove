@@ -43,7 +43,12 @@ function formatTableValue(value: unknown) {
     if (_.isBoolean(value)) return value ? "Yes" : "No";
     if (_.isArray(value))
         return value
-            .map((item) => [item].flat().join(", "))
+            .map((item) =>
+                [item]
+                    .flat()
+                    .map((number) => toFixed(number))
+                    .join(", "),
+            )
             .join(_.isArray(value[0]) ? "; " : ", ");
     return value;
 }
