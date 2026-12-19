@@ -35,6 +35,7 @@ const LARGE = { xs: 12 };
 const TWO_DIMENSIONAL_PLOT: ComponentConfig = { component: TwoDimensionalPlot, size: LARGE };
 const TENSOR: ComponentConfig = { component: Tensor, size: SMALL };
 const FORMATION_ENERGY_CONTRIBUTIONS = "formation_energy_contributions";
+const EFFECTIVE_MASS = "effective_mass";
 
 const PROPERTY_VIEWS: Record<string, ComponentConfig> = {
     [PropertyName.convergence_electronic]: TWO_DIMENSIONAL_PLOT,
@@ -55,6 +56,7 @@ const PROPERTY_VIEWS: Record<string, ComponentConfig> = {
     [PropertyName.final_structure]: { component: Structure, size: LARGE },
     [PropertyName.total_energy_contributions]: { component: OneLevelObject, size: LARGE },
     [FORMATION_ENERGY_CONTRIBUTIONS]: { component: ArrayOfObjects, size: LARGE, useRawData: true },
+    [EFFECTIVE_MASS]: { component: ArrayOfObjects, size: LARGE, useRawData: true },
     [PropertyName.jupyter_notebook_endpoint]: { component: OneLevelObject, size: LARGE },
     [PropertyName.band_gaps]: { component: BandGaps, size: LARGE },
     [PropertyName.file_content]: { component: FileContent, size: SMALL },

@@ -41,6 +41,10 @@ function getArrayHeaders(values: Record<string, unknown>[]) {
 function formatTableValue(value: unknown) {
     if (_.isNumber(value) || _.isString(value)) return toFixed(value);
     if (_.isBoolean(value)) return value ? "Yes" : "No";
+    if (_.isArray(value))
+        return value
+            .map((item) => [item].flat().join(", "))
+            .join(_.isArray(value[0]) ? "; " : ", ");
     return value;
 }
 
