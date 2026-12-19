@@ -5,6 +5,7 @@ type ViewConfig = {
     title?: string;
     color?: string;
     decimals?: number;
+    scientificNotation?: boolean;
 };
 
 export type PropertyWithConfig =
@@ -137,12 +138,14 @@ const PROPERTY_VIEWS: Record<PropertyWithConfig, ViewConfig> = {
         title: "Specific Contact Resistivity (p-type)",
         color: "white",
         decimals: 3,
+        scientificNotation: true,
     },
     [PropertyName.specific_contact_resistivity_n]: {
         icon: "entities.property.default",
         title: "Specific Contact Resistivity (n-type)",
         color: "white",
         decimals: 3,
+        scientificNotation: true,
     },
     [PropertyName.is_relaxed]: {},
 };

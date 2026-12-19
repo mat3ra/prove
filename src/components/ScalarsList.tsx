@@ -54,7 +54,11 @@ export class ScalarsList extends React.Component<ScalarsListProps> {
                         <Box mb={2}>
                             <Scalar
                                 icon={config.icon || ""}
-                                value={numberFormat(result.value, config.decimals)}
+                                value={
+                                    config.scientificNotation
+                                        ? result.value.toExponential(config.decimals)
+                                        : numberFormat(result.value, config.decimals)
+                                }
                                 title={config.title || s.humanize(result.name)}
                                 units={units}
                             />
