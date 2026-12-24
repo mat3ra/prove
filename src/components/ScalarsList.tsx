@@ -43,7 +43,7 @@ export class ScalarsList extends React.Component<ScalarsListProps> {
     }
 
     render() {
-        const widgets: JSX.Element[] = [];
+        const widgets: React.JSX.Element[] = [];
         this.scalarResults.forEach((result) => {
             const config = getScalarViewConfig(result.name as PropertyName) || {};
             const propertyId = s.slugify(result.name);

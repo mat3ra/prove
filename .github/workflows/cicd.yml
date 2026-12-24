@@ -32,13 +32,11 @@ jobs:
         with:
           node-version: '22.x'
           skip-eslint: 'true'
-          npm-options: '--legacy-peer-deps'
 
       - name: Run JS tests
         uses: ./actions/js/test
         with:
           node-version: ${{ matrix.node-version }}
-          npm-options: '--legacy-peer-deps'
 
   publish-js-package:
     needs:
@@ -63,7 +61,6 @@ jobs:
           npm-token: ${{ secrets.NPM_TOKEN }}
           github-token: ${{ secrets.BOT_GITHUB_TOKEN }}
           verify-tests: false
-          npm-options: '--legacy-peer-deps'
 
   deploy-bundle:
     needs: [publish-js-package]
@@ -86,7 +83,7 @@ jobs:
       - name: Build
         shell: bash -l {0}
         run: |
-          npm install --legacy-peer-deps && npm run build
+          npm install && npm run build
 
       - name: Deploy Build
         uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4.1.0

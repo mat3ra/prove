@@ -1,13 +1,21 @@
 import ThemeProvider from "@mat3ra/cove/dist/theme/provider";
-import React from "react";
-import ReactDOM from "react-dom";
+import React, { StrictMode } from "react";
+import { type Root, createRoot } from "react-dom/client";
 
 import { ResultsView } from "./ResultsView";
 import type { PropertiesProveExtraConfig, PropertyData } from "./types";
 
 type ResultsInput = PropertyData[];
 
-// eslint-disable-next-line  react/no-render-return-value
+// A container gets one root: a second renderResults call into it re-renders, as ReactDOM.render did.
+const rootsByContainer = new WeakMap<HTMLElement, Root>();
+
+const getRoot = (container: HTMLElement): Root => {
+    const root = rootsByContainer.get(container) ?? createRoot(container);
+    rootsByContainer.set(container, root);
+    return root;
+};
+
 const renderResults = (
     results: ResultsInput,
     newDomElement?: HTMLElement,
@@ -19,13 +27,14 @@ const renderResults = (
         return;
     }
 
-    ReactDOM.render(
-        <ThemeProvider>
-            <ResultsView results={results} extraConfig={extraConfig} />
-        </ThemeProvider>,
-        domElement,
+    getRoot(domElement).render(
+        <StrictMode>
+            <ThemeProvider>
+                <ResultsView results={results} extraConfig={extraConfig} />
+            </ThemeProvider>
+        </StrictMode>,
     );
 };
 
-(window as any).renderResults = renderResults;
+Object.assign(window, { renderResults });
 export { renderResults };
