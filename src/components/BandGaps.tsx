@@ -20,15 +20,33 @@ export class BandGaps extends PropertyComponent<BandGapsProps> {
         const spins = new Set<number>((values as BandGapData[]).map((gap) => gap.spin || 0));
 
         return (
-            <Box p={4}>
+            <Box
+                sx={{
+                    p: 4,
+                }}
+            >
                 <Box className="band-gaps">
-                    <Typography variant="subtitle2" color="text.primary">
+                    <Typography
+                        variant="subtitle2"
+                        sx={{
+                            color: "text.primary",
+                        }}
+                    >
                         Band gap
                     </Typography>
                     <Grid container spacing={3}>
                         {(values as BandGapData[]).map((gap, idx) => {
                             return (
-                                <Grid item p={1} xs={12} lg={6} key={`${idx}-${gap.value}`}>
+                                <Grid
+                                    key={`${idx}-${gap.value}`}
+                                    size={{
+                                        xs: 12,
+                                        lg: 6,
+                                    }}
+                                    sx={{
+                                        p: 1,
+                                    }}
+                                >
                                     <BandGap data={gap} showSpin={spins.size > 1} />
                                 </Grid>
                             );
@@ -36,7 +54,12 @@ export class BandGaps extends PropertyComponent<BandGapsProps> {
                     </Grid>
                 </Box>
                 {Boolean(eigenvalues && (eigenvalues as EigenvaluesAtKpointData[]).length) && (
-                    <Box p={2} sx={{ overflow: "auto" }}>
+                    <Box
+                        sx={{
+                            p: 2,
+                            overflow: "auto",
+                        }}
+                    >
                         <EigenvaluesAtKpoint data={eigenvalues as EigenvaluesAtKpointData[]} />
                     </Box>
                 )}

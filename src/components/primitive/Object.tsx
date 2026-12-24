@@ -50,8 +50,18 @@ function getRowKey(row: ObjectTableCell[]) {
 
 function ObjectTable({ title, headers, rows }: ObjectTableProps) {
     return (
-        <Box p={4} sx={{ overflow: "auto" }}>
-            <Typography variant="subtitle2" color="text.primary">
+        <Box
+            sx={{
+                p: 4,
+                overflow: "auto",
+            }}
+        >
+            <Typography
+                variant="subtitle2"
+                sx={{
+                    color: "text.primary",
+                }}
+            >
                 {title}
             </Typography>
             <Table>
