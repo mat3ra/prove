@@ -50,8 +50,20 @@ export class ScalarsList extends React.Component<ScalarsListProps> {
             const units = "units" in result ? result.units : undefined;
             if (config) {
                 widgets.push(
-                    <Grid item xs={12} sm={6} md={3} key={propertyId} data-tid={propertyId}>
-                        <Box mb={2}>
+                    <Grid
+                        key={propertyId}
+                        data-tid={propertyId}
+                        size={{
+                            xs: 12,
+                            sm: 6,
+                            md: 3,
+                        }}
+                    >
+                        <Box
+                            sx={{
+                                mb: 2,
+                            }}
+                        >
                             <Scalar
                                 icon={config.icon || ""}
                                 value={numberFormat(result.value, config.decimals)}
@@ -68,7 +80,12 @@ export class ScalarsList extends React.Component<ScalarsListProps> {
         if (!widgets.length) return null;
 
         return (
-            <Grid container p={4}>
+            <Grid
+                container
+                sx={{
+                    p: 4,
+                }}
+            >
                 {widgets}
             </Grid>
         );

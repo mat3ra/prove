@@ -59,11 +59,27 @@ export class FileContent extends PropertyComponent<FileContentProps> {
         const { DataGridComponent } = this.props.extraConfig || {};
 
         return (
-            <Box className="FileContent" p={4}>
-                <Typography variant="subtitle2" color="text.primary" className="FileContent-name">
+            <Box
+                className="FileContent"
+                sx={{
+                    p: 4,
+                }}
+            >
+                <Typography
+                    variant="subtitle2"
+                    className="FileContent-name"
+                    sx={{
+                        color: "text.primary",
+                    }}
+                >
                     {this.state.fileName}
                 </Typography>
-                <Box mt={1} className="file-content-container">
+                <Box
+                    className="file-content-container"
+                    sx={{
+                        mt: 1,
+                    }}
+                >
                     {this.isImageFile && (
                         <img style={{ maxWidth: "100%" }} src={this.state.fileUrl} alt="" />
                     )}
