@@ -25,8 +25,17 @@ export function Tensor({ property, title }: TensorProps) {
     const values = "value" in property ? property.value : property.values.map((val) => val.value);
 
     return (
-        <Box p={4}>
-            <Typography variant="subtitle2" color="text.primary">
+        <Box
+            sx={{
+                p: 4,
+            }}
+        >
+            <Typography
+                variant="subtitle2"
+                sx={{
+                    color: "text.primary",
+                }}
+            >
                 {title} ({property.units})
             </Typography>
             <List sx={{ whiteSpace: "pre" }}>
@@ -37,7 +46,12 @@ export function Tensor({ property, title }: TensorProps) {
                             key={index}
                             sx={{ lineHeight: 0, justifyContent: "flex-end" }}
                         >
-                            <Typography variant="body2" color="text.primary">
+                            <Typography
+                                variant="body2"
+                                sx={{
+                                    color: "text.primary",
+                                }}
+                            >
                                 {numberPadArray(val)}
                             </Typography>
                         </ListItem>

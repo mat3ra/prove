@@ -26,15 +26,19 @@ function Item({ title, value }: ItemProps) {
         >
             <Typography
                 variant="body2"
-                color="text.primary"
-                sx={{ width: isMobile ? "50%" : "initial" }}
+                sx={{
+                    color: "text.primary",
+                    width: isMobile ? "50%" : "initial",
+                }}
             >
                 {title}
             </Typography>
             <Typography
                 variant="body2"
-                color="text.primary"
-                sx={{ width: isMobile ? "50%" : "initial" }}
+                sx={{
+                    color: "text.primary",
+                    width: isMobile ? "50%" : "initial",
+                }}
             >
                 {value}
             </Typography>
@@ -61,19 +65,19 @@ interface BandGapProps {
 export function BandGap({ data: gap, showSpin = false }: BandGapProps) {
     return (
         <Grid container spacing={2}>
-            <Grid item xs={12}>
+            <Grid size={12}>
                 <Item
                     title={`${s.capitalize(gap.type)} gap (${gap.units}):`}
                     value={Utils.str.numberFormat(gap.value, 3)}
                 />
             </Grid>
             {showSpin ? (
-                <Grid item xs={12}>
+                <Grid size={12}>
                     <Item title="Spin:" value={Utils.str.numberFormat(gap.spin || 0, 1)} />
                 </Grid>
             ) : null}
             {gap.kpointValence ? (
-                <Grid item xs={12}>
+                <Grid size={12}>
                     <Item
                         title="Valence Kpoint:"
                         value={Utils.str.numberPadArray(gap.kpointValence)}
@@ -81,7 +85,7 @@ export function BandGap({ data: gap, showSpin = false }: BandGapProps) {
                 </Grid>
             ) : null}
             {gap.kpointConduction ? (
-                <Grid item xs={12}>
+                <Grid size={12}>
                     <Item
                         title="Conduction Kpoint:"
                         value={Utils.str.numberPadArray(gap.kpointConduction)}
@@ -89,7 +93,7 @@ export function BandGap({ data: gap, showSpin = false }: BandGapProps) {
                 </Grid>
             ) : null}
             {gap.eigenvalueValence ? (
-                <Grid item xs={12}>
+                <Grid size={12}>
                     <Item
                         title={`Highest Eigenvalue of Valence Band (${gap.units}):`}
                         value={Utils.str.numberFormat(gap.eigenvalueValence, 3)}
@@ -97,7 +101,7 @@ export function BandGap({ data: gap, showSpin = false }: BandGapProps) {
                 </Grid>
             ) : null}
             {gap.eigenvalueConduction ? (
-                <Grid item xs={12}>
+                <Grid size={12}>
                     <Item
                         title={`Lowest Eigenvalue of Conduction Band (${gap.units}):`}
                         value={Utils.str.numberFormat(gap.eigenvalueConduction, 3)}

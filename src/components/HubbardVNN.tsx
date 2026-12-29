@@ -27,8 +27,18 @@ export function HubbardVNN({ property }: HubbardVNNProps): ReactElement | null {
     ];
 
     return values.length > 0 ? (
-        <Box p={4} sx={{ overflow: "scroll" }}>
-            <Typography variant="subtitle2" color="text.primary">
+        <Box
+            sx={{
+                p: 4,
+                overflow: "scroll",
+            }}
+        >
+            <Typography
+                variant="subtitle2"
+                sx={{
+                    color: "text.primary",
+                }}
+            >
                 Hubbard V parameters (nearest neighbors)
             </Typography>
             <Table>

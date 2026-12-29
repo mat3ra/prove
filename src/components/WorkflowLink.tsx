@@ -26,7 +26,12 @@ export function WorkflowLink({ data, extraConfig }: WorkflowLinkProps) {
                 <Typography variant="h6" className="WorkflowLink-name">
                     <Link href={workflowUrl}>{workflow.name}</Link>
                 </Typography>
-                <Typography variant="body2" color="text.primary">
+                <Typography
+                    variant="body2"
+                    sx={{
+                        color: "text.primary",
+                    }}
+                >
                     applications: {workflow.usedApplicationNames}
                 </Typography>
             </Box>
