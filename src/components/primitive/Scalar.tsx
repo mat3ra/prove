@@ -13,11 +13,22 @@ interface ScalarProps {
 export function Scalar({ icon, title, units, value }: ScalarProps) {
     return (
         <Box sx={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
-            <Box className="chart" px={2}>
+            <Box
+                className="chart"
+                sx={{
+                    px: 2,
+                }}
+            >
                 <IconByName name={icon} fontSize="large" />
             </Box>
             <Box className="count">
-                <Typography variant="body2" color="text.primary" className="scalar-title">
+                <Typography
+                    variant="body2"
+                    className="scalar-title"
+                    sx={{
+                        color: "text.primary",
+                    }}
+                >
                     {title} ({units})
                 </Typography>
                 <Typography variant="h5" className="scalar-value">
