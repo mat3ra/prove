@@ -7,11 +7,10 @@ import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Typography from "@mui/material/Typography";
 import React from "react";
-import _ from "underscore";
 import s from "underscore.string";
 
 function toFixed(number: number | string, precision = 3) {
-    if (_.isNumber(number)) {
+    if (typeof number === "number") {
         return number.toFixed(precision);
     }
     return number;
@@ -39,8 +38,8 @@ function getArrayHeaders(values: Record<string, unknown>[]) {
 }
 
 function formatTableValue(value: unknown) {
-    if (_.isNumber(value) || _.isString(value)) return toFixed(value);
-    if (_.isBoolean(value)) return value ? "Yes" : "No";
+    if (typeof value === "number" || typeof value === "string") return toFixed(value);
+    if (typeof value === "boolean") return value ? "Yes" : "No";
     return value;
 }
 
